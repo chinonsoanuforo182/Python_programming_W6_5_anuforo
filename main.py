@@ -19,7 +19,7 @@ def readValues(filename):
     return values
 
 
-def analyseNumbers(values):
+def analyseValues(values):
     numbers = values.split(SEPARATOR)
 
     count = len(numbers)
@@ -36,14 +36,13 @@ def analyseNumbers(values):
 
     average = total / count
 
-    return f"{count};{total};{greatest};{average:.2f}"
+    return f"Count;Sum;Greatest;Average\n{count};{total};{greatest};{average:.2f}\n"
 
 
 def displayResults(filename, results):
     print("#### Number analysis - START ####")
     print(f'File "{filename}" results:')
-    print("Count;Sum;Greatest;Average")
-    print(results)
+    print(results, end="")
     print()
     print("#### Number analysis - END ####")
 
@@ -54,11 +53,12 @@ def main():
     filename = input("Insert filename: ")
 
     values = readValues(filename)
-    results = analyseNumbers(values)
+    results = analyseValues(values)
 
     displayResults(filename, results)
 
     print("Program ending.")
 
 
-main()
+if __name__ == "__main__":
+    main()
