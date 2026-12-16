@@ -36,7 +36,7 @@ def analyseValues(values):
 
     average = total / count
 
-    return f"Count;Sum;Greatest;Average\n{count};{total};{greatest};{average:.2f}\"
+    return f"Count;Sum;Greatest;Average\n{count};{total};{greatest};{average:.2f}\n"
 
 
 def displayResults(filename, results):
